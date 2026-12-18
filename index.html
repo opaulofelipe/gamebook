@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meus jogos</title>
+<meta name="theme-color" content="#e4e7ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Meus jogos<span id="count">0</span></h1>
+    <div class="acts">
+      <button class="btn" id="bStory" type="button">Gerar story</button>
+      <button class="btn solid" id="bAdd" type="button">Adicionar jogo</button>
+    </div>
+  </header>
+
+  <section class="troph" aria-label="Troféus">
+    <div class="cap"><span>Troféus conquistados</span><span id="pct">0%</span></div>
+    <div class="nums">
+      <input id="have" type="number" min="0" inputmode="numeric" aria-label="Troféus que tenho" title="Toque para editar">
+      <span class="sl">/</span>
+      <input id="total" type="number" min="0" inputmode="numeric" aria-label="Total de troféus" title="Toque para editar">
+    </div>
+    <div class="prog" id="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de troféus"><i id="fill"></i></div>
+  </section>
+
+  <div class="tools"><span>Jogados</span><button class="lnk" id="sort" type="button"></button></div>
+  <main class="grid" id="grid"></main>
+  <p class="empty" id="empty" hidden>Nenhum jogo por aqui. Toque em “Adicionar jogo” para começar.</p>
+</div>
+
+<dialog id="dg">
+  <form id="form" novalidate>
+    <div class="dh"><h2 id="dgT">Novo jogo</h2><button class="x" type="button" data-x aria-label="Fechar">×</button></div>
+    <div class="db">
+      <button class="pick" id="pick" type="button" aria-label="Escolher capa"><img id="prev" alt="" hidden><span>Escolher capa</span></button>
+      <div>
+        <label class="fld">Nome<input id="fName" maxlength="80" autocomplete="off"></label>
+        <label class="fld">Nota (0 a 10)<input id="fRate" type="number" min="0" max="10" step="0.1" inputmode="decimal"></label>
+        <p class="err" id="err" role="alert"></p>
+      </div>
+    </div>
+    <input id="file" type="file" accept="image/*" hidden>
+    <div class="df">
+      <button class="btn del" id="del" type="button" hidden>Excluir</button>
+      <button class="btn" type="button" data-x>Cancelar</button>
+      <button class="btn solid" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="ds">
+  <div class="dh"><h2>Story para o Instagram</h2><button class="x" type="button" data-x aria-label="Fechar">×</button></div>
+  <div class="sb">
+    <img id="simg" alt="Prévia do story">
+    <div class="side">
+      <label class="fld">Título<input id="sTitle" maxlength="30" autocomplete="off"></label>
+      <label class="fld">Quais jogos<select id="sOrder"><option value="rating">Maiores notas</option><option value="recent">Mais recentes</option></select></label>
+      <label class="fld">Quantidade<select id="sCount"><option>6</option><option>8</option><option>12</option></select></label>
+      <div class="sbtn">
+        <button class="btn solid" id="share" type="button" hidden>Compartilhar</button>
+        <button class="btn" id="dl" type="button">Salvar imagem</button>
+      </div>
+      <p class="hint">No celular, você também pode segurar a imagem para salvá-la na galeria.</p>
+    </div>
+  </div>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
